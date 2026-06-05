@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Métodos Numéricos UMG</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<div class="encabezado">
+
+    <img
+        src="{{ url_for('static', filename='umg.png') }}"
+        class="logo"
+    >
+
+    <div>
+
+        <h1>MÉTODOS NUMÉRICOS UMG</h1>
+
+        <h3>
+            Calculadora Web de Métodos Numéricos
+        </h3>
+
+    </div>
+
+</div>
+
+  
+
+    <form method="POST">
+
+        <label>Función f(x)</label>
+
+        <input
+            type="text"
+            name="funcion"
+            placeholder="Ejemplo: x**3 - 2*x - 5"
+            required
+        >
+
+        <label>Método</label>
+
+        <select name="metodo">
+
+            <option>Bisección</option>
+            <option>Secante</option>
+            <option>Newton-Raphson</option>
+            <option>Muller</option>
+
+        </select>
+
+        <div class="fila">
+
+            <div class="campo">
+
+                <label>X0</label>
+
+                <input
+                    type="number"
+                    step="any"
+                    name="x0"
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label>X1</label>
+
+                <input
+                    type="number"
+                    step="any"
+                    name="x1"
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label>X2</label>
+
+                <input
+                    type="number"
+                    step="any"
+                    name="x2"
+                >
+
+            </div>
+
+        </div>
+
+        <label>Tolerancia</label>
+
+        <input
+            type="number"
+            step="any"
+            name="tolerancia"
+            value="0.0001"
+            required
+        >
+
+        <button type="submit">
+            🚀 Resolver
+        </button>
+
+        <button
+            type="button"
+            onclick="window.location='/'"
+            style="background:#ef4444;margin-top:10px;"
+        >
+            🧹 Limpiar
+        </button>
+
+<a href="/pdf">
+
+<button
+type="button"
+style="background:#2563eb;margin-top:10px;">
+📄 Exportar PDF
+</button>
+<a href="/manual" target="_blank">
+
+<button
+type="button"
+style="background:#16a34a;margin-top:10px;">
+📘 Manual de Usuario
+</button>
+
+</a>
+</a>        
+    </form>
+<div class="resultado">
+
+    <h2>Métodos Implementados</h2>
+
+    <p>
+        <b>Bisección:</b><br>
+        xr = (a + b) / 2
+    </p>
+
+    <p>
+        <b>Secante:</b><br>
+        xn = x1 - (f(x1)(x1-x0)) / (f(x1)-f(x0))
+    </p>
+
+    <p>
+        <b>Newton-Raphson:</b><br>
+        xn+1 = xn - f(xn) / f'(xn)
+    </p>
+
+    <p>
+        <b>Muller:</b><br>
+        Utiliza interpolación cuadrática para aproximar raíces.
+    </p>
+
+</div>
+    {% if resultado %}
+    <div class="resultado">
+
+<h2>Datos Ingresados</h2>
+
+<p>
+<b>Función:</b>
+{{ funcion }}
+</p>
+
+<p>
+<b>Método:</b>
+{{ metodo }}
+</p>
+
+</div>
+<div class="resultado">
+
+<h2>Información del Método</h2>
+
+{% if metodo == "Bisección" %}
+
+<p>
+<b>Descripción:</b><br>
+Divide un intervalo en dos partes hasta encontrar la raíz.
+</p>
+
+<p>
+<b>Fórmula:</b><br>
+xr = (a + b) / 2
+</p>
+
+{% elif metodo == "Secante" %}
+
+<p>
+<b>Descripción:</b><br>
+Utiliza dos aproximaciones iniciales para calcular la raíz.
+</p>
+
+<p>
+<b>Fórmula:</b><br>
+xn = x1 - f(x1)(x1-x0)/(f(x1)-f(x0))
+</p>
+
+{% elif metodo == "Newton-Raphson" %}
+
+<p>
+<b>Descripción:</b><br>
+Emplea derivadas para aproximar rápidamente la raíz.
+</p>
+
+<p>
+<b>Fórmula:</b><br>
+xn+1 = xn - f(xn)/f'(xn)
+</p>
+
+{% elif metodo == "Muller" %}
+
+<p>
+<b>Descripción:</b><br>
+Aproxima la función mediante una parábola para hallar la raíz.
+</p>
+
+<p>
+<b>Fórmula:</b><br>
+Método basado en interpolación cuadrática.
+</p>
+
+{% endif %}
+
+</div>
+    <div class="resultado">
+
+        <h2>Resultado Aproximado</h2>
+
+        <h1 style="color:#00ffe1;">
+            {{ resultado }}
+        </h1>
+
+    </div>
+
+    {% endif %}
+
+    {% if tabla %}
+
+    <h2 style="margin-top:30px;">
+        Tabla de Iteraciones
+    </h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                {% for col in columnas %}
+
+                <th>{{ col }}</th>
+
+                {% endfor %}
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for fila in tabla %}
+
+            <tr>
+
+                {% for dato in fila %}
+
+                <td>{{ dato }}</td>
+
+                {% endfor %}
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% endif %}
+
+    {% if grafica %}
+
+    <div class="resultado">
+
+        <h2>Gráfica de la Función</h2>
+
+        <img
+            src="{{ url_for('static', filename='grafica.png') }}"
+            style="
+                width:100%;
+                max-width:900px;
+                background:white;
+                border-radius:10px;
+                padding:10px;
+            "
+        >
+
+    </div>
+
+    {% endif %}
+
+    <div class="resultado">
+
+        <h2>CRÉDITOS</h2>
+
+        <p><b>Curso:</b> Métodos Numéricos</p>
+
+        <p><b>Proyecto:</b> Calculadora Web de Métodos Numéricos</p>
+
+        <p><b>Universidad:</b> Universidad Mariano Gálvez de Guatemala</p>
+
+        <p><b>Facultad:</b> Ingeniería en Sistemas</p>
+
+        <p><b>Desarrolladores:</b></p>
+
+        <p>Marvin Daniel Garcia Rojas</p>
+
+        <p>Fray Alberto Nicolas Tun Garcia</p>
+
+        <p>Alvaro Gustavo Mazate Rodriguez</p>
+
+        <p><b>Docente:</b> Ing. Salvador Alejandro Tuna Aguilar</p>
+
+        <p><b>Año:</b> 2026</p>
+
+        <p><b>Versión:</b> Web 1.0</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
